@@ -1,0 +1,22 @@
+{
+  "name": "Chatterie des Bengals de Zeus",
+  "short_name": "Bengals de Zeus",
+  "description": "Chatterie de chats bengals à Beaucaire, Gard(30)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#b36708",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "../images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

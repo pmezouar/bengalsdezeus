@@ -1,0 +1,43 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Connexion - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="login">
+    <section class="hero">
+        <h1>Connexion</h1>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flashes section-white">
+        {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <section id="login-form" class="section-white">
+        <form action="/login" method="post">
+            <input value="{{ csrf_token() }}" type="hidden" name="csrf_token">
+            <input type="text" placeholder="Nom d'utilisateur" name="username" required autofocus>
+            <input type="password" placeholder="Mot de passe" name="password">
+
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+    </section>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

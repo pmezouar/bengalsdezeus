@@ -1,0 +1,63 @@
+.dashboard {
+  .dashboard-container {
+    margin: 50px 0 0;
+
+    @media screen and (max-width: 1030px) {
+      margin: 50px auto;
+    }
+
+    .dashboard-section {
+      padding: 50px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      text-align: center;
+      border-collapse: collapse;
+      border-spacing: 0;
+
+      thead {
+        background: var(--bg-title);
+        text-shadow: var(--text-shadow);
+        th {
+          color: var(--white);
+        }
+      }
+
+      th,
+      td {
+        padding: 5px 10px;
+      }
+
+      tbody {
+        tr {
+          &:last-of-type {
+            td {
+              border-bottom: none;
+            }
+          }
+
+          td {
+            border-bottom: 1px solid var(--primary);
+
+            #img-cat {
+              width: 100px;
+            }
+
+            .btn {
+              img {
+                filter: invert(1);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    p {
+      padding: 50px;
+      text-align: center;
+    }
+  }
+}

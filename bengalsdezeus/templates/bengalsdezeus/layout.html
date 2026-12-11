@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>
+    {% block title %}{% endblock %}Chatterie des Bengals de Zeus à Beaucaire, Gard(30)
+  </title>
+
+  <meta name="description"
+    content="La chatterie des Bengals de Zeus vous propose des chats bengals à Beaucaire, Gard(30)." />
+
+  <meta name="author" content="Bengals de Zeus" />
+  <meta name="robots" content="index, follow" />
+
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://bengalsdezeus.fr/" />
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#b36708" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="{{ url_for('static', filename='bengalsdezeus/images/favicon.ico') }}" sizes="any" />
+  <link rel="shortcut icon" href="{{ url_for('static', filename='bengalsdezeus/images/favicon.png') }}" sizes="any" />
+  <link rel="icon" href="{{ url_for('static', filename='bengalsdezeus/images/favicon.ico') }}" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32"
+    href="{{ url_for('static', filename='bengalsdezeus/images/favicon-32x32.png') }}" />
+  <link rel="icon" type="image/png" sizes="16x16"
+    href="{{ url_for('static', filename='bengalsdezeus/images/favicon-16x16.png') }}" />
+  <link rel="apple-touch-icon" sizes="180x180"
+    href="{{ url_for('static', filename='bengalsdezeus/images/apple-touch-icon.png') }}" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="{{ url_for('static', filename='bengalsdezeus/manifest.webmanifest') }}" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+
+  <meta property="og:site_name" content="Bengals de Zeus" />
+
+  <meta property="og:title" content="Chatterie des Bengals de Zeus à Beaucaire, Gard(30)" />
+
+  <meta property="og:description"
+    content="La chatterie des Bengals de Zeus vous propose des chats bengals à Beaucaire, Gard(30)." />
+
+  <meta property="og:image" content="https://bengalsdezeus.fr/static/bengalsdezeus/images/og-image.png" />
+
+  <meta property="og:url" content="https://bengalsdezeus.fr/" />
+
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:title" content="Chatterie des Bengals de Zeus à Beaucaire, Gard(30)" />
+
+  <meta name="twitter:description"
+    content="La chatterie des Bengals de Zeus vous propose des chats bengals à Beaucaire, Gard(30)." />
+
+  <meta name="twitter:image" content="https://bengalsdezeus.fr/static/bengalsdezeus/images/og-image.png" />
+
+  <!-- Mobile Web App -->
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <meta name="apple-mobile-web-app-title" content="Bengals de Zeus" />
+
+  <!-- Style -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='bengalsdezeus/css/index.css') }}" />
+</head>
+
+<body>
+  {% block body %}{% endblock %}
+  <script src="{{ url_for('static', filename='bengalsdezeus/js/index.js') }}"></script>
+</body>
+
+</html>

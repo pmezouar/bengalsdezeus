@@ -1,0 +1,72 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Contact - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="contact">
+  <section class="hero">
+    <h1>Contact</h1>
+  </section>
+
+  <section id="contact-infos">
+    <div class="container">
+      <div class="item section-white">
+        <h2>Téléphone</h2>
+        <a href="tel:+33617821614">06.17.82.16.14</a>
+      </div>
+
+      <div class="item section-white">
+        <h2>Email</h2>
+        <a href="mailto:bengalsdezeus@gmail.com">bengalsdezeus@gmail.com</a>
+      </div>
+
+      <div class="item section-white">
+        <h2>Nous situer</h2>
+        <a href="https://www.google.com/maps/place/Chatterie+des+Bengals+de+Zeus+-+Elevage+de+chat+Bengal+Gard/@43.7962039,4.5824005,811m/data=!3m2!1e3!4b1!4m6!3m5!1s0x6cd0aaa69e7a6a47:0x56cd7dd43ed37fbc!8m2!3d43.7962039!4d4.5824005!16s%2Fg%2F11rsmjlrdl?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank" aria-label="Google Maps Chatterie des Bengals de Zeus">
+          201 Chemin de Cante Perdrix, 30300 Beaucaire, Gard (30)</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="contact-form" class="section-white">
+    <h2>Formulaire de contact</h2>
+
+    <form action="https://formspree.io/f/xrpkgvap" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="text" required placeholder="Nom et prénom" name="name" />
+      <input type="email" required placeholder="Email" name="email" />
+      <input type="tel" required placeholder="Téléphone" name="phone_number" />
+      <input type="text" required placeholder="Adresse" name="address" />
+      <div>
+        <input type="text" required placeholder="Code postal" name="postal_code" />
+        <input type="text" required placeholder="Ville" name="city" />
+      </div>
+      <textarea placeholder="Message..." name="message" id="" cols="30" rows="10"></textarea>
+      <div id="consentement">
+        <input type="checkbox" name="validation_privacy_policy" />
+        <label for="validation_privacy_policy">
+          J'accepte les
+          <a target="_blank" href="/mentions-legales">conditions générales d’utilisation</a>
+          et consens à transmettre les données de ce formulaire afin d’être
+          recontacté concernant ma demande.
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Envoyer ma demande</button>
+    </form>
+  </div>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

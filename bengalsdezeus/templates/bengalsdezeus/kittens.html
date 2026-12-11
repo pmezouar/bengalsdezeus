@@ -1,0 +1,58 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Nos chatons - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" class="cats">
+  <section class="hero">
+    <h1>Nos chatons</h1>
+  </section>
+
+  {% if kittens %}
+  <section class="cats-list">
+    <div class="container">
+      <!-- Load each kitten -->
+      {% for kitten in kittens %}
+      <div class="item section-white">
+        <img src="{{ kitten.img_path }}" alt="Photo {{ kitten.name }}" />
+        <h4>{{ kitten.name }}</h4>
+
+        <ul>
+          <li><b>Date de naissance : </b>{{ kitten.birth_date }}</li>
+          <li>
+            <b>Genre : </b>
+            {% if kitten.gender.name == "female" %}
+            Femelle
+            {% elif kitten.gender.name == "male" %}
+            Mâle
+            {% else %}
+            Inconnu
+            {% endif %}
+          </li>
+          <li><b>Robe : </b>{{ kitten.dress }}</li>
+          <li><b>Yeux : </b>{{ kitten.eyes }}</li>
+          <li><b>Mère & Père : </b>{{ kitten.mother }} & {{ kitten.father }}</li>
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- If not kittens -->
+  {% else %}
+  <p class="empty section-white">Aucun chaton disponible actuellement.</p>
+  {% endif %}
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

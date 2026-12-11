@@ -1,0 +1,46 @@
+#login {
+  #login-form {
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 50px auto 0;
+
+    @media screen and (max-width: 1030px) {
+      margin: 50px auto;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+
+      * {
+        width: 100%;
+        text-align: center;
+      }
+
+      input {
+        padding: 5px 10px;
+        background: none;
+        border: 1px solid var(--border);
+        resize: none;
+        outline-color: var(--primary);
+      }
+
+      button {
+        margin-top: 20px;
+        text-align: center !important;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="home">
+  <section class="hero">
+    <img src="{{ url_for('static', filename='bengalsdezeus/images/hero.png') }}"
+      alt="Bienvenue à la chatterie des bengals de Zeus" />
+  </section>
+
+  <section id="breeding" class="section-white">
+    <h2>Notre élevage</h2>
+    <p>
+      Situé dans le sud de la France, aux portes de la Camargue, dans le
+      département du Gard (30) entre Nîmes et Avignon, notre élevage de Bengal
+      est professionnel tout en restant familial.
+      <br />
+      Dans notre élevage de Bengal, nous avons actuellement deux couleurs :
+      Brown et Snow.
+    </p>
+    <img src="{{ url_for('static', filename='bengalsdezeus/images/couleurs-bengals.png') }}" alt="Couleurs" />
+    <p>Nos reproducteurs sont testés FIV, FeLV, PRA-b, PKdef, HCM</p>
+    <a href="/notre-elevage" class="btn">
+      En savoir plus
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/icon-arrow.png') }}"
+        alt="Icône flèche vers la droite" />
+    </a>
+  </section>
+
+  <section id="bengal" class="section-white">
+    <h2>Le bengal</h2>
+
+    <div class="container">
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/bengal.png') }}" class="img" alt="Bengal" />
+      <div>
+        <p>
+          Le chat Bengal est un véritable « tigre domestique » aussi appelé chat
+          léopard.
+          <br /><br />
+          Originaire de la Californie aux États-Unis, il faudra attendre 1985
+          pour voir apparaitre les 1ers chats Bengal tel que nous les
+          connaissons aujourd’hui.
+          <br /><br />
+          Le Bengal est issu du croisement entre des chats domestiques et un
+          petit félin sauvage originaire d’Asie.
+        </p>
+        <a href="/le-bengal" class="btn">En savoir plus
+          <img src="{{ url_for('static', filename='bengalsdezeus/images/icon-arrow.png') }}"
+            alt="Icône flèche vers la droite" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cats">
+    <h2>Nos chats</h2>
+
+    <div class="container">
+      <a href="/nos-femelles" class="item section-white">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/nos-femelles.png') }}" alt="Nos femelles" />
+        <h3>Nos femelles</h3>
+      </a>
+
+      <a href="/nos-males" class="item section-white">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/nos-males.png') }}" alt="Nos mâles" />
+        <h3>Nos mâles</h3>
+      </a>
+
+      <a href="/nos-chatons" class="item section-white">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/nos-chatons.png') }}" alt="Nos chatons" />
+        <h3>Nos chatons</h3>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

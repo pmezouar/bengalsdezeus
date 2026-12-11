@@ -1,0 +1,40 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Tableau de bord - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header-dashboard.html' %}
+
+<!-- Main -->
+<main role="main" class="dashboard">
+  <section class="hero">
+    <h1>Tableau de bord</h1>
+  </section>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flashes section-white">
+    {% for category, message in messages %}
+    <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <section class="dashboard-container section-white">
+    <div class="dashboard-section">
+      <p>Bienvenue {{ current_user }}</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

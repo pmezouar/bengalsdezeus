@@ -1,0 +1,48 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Nos femelles - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" class="cats">
+  <section class="hero">
+    <h1>Nos femelles</h1>
+  </section>
+
+  {% if females %}
+  <section class="cats-list">
+    <div class="container">
+      <!-- Load each female -->
+      {% for female in females %}
+      <div class="item section-white">
+        <img src="{{ female.img_path }}" alt="Photo {{ female.name }}" />
+        <h4>{{ female.name }}</h4>
+
+        <ul>
+          <li><b>Date de naissance : </b>{{ female.birth_date }}</li>
+          <li><b>Robe : </b>{{ female.dress }}</li>
+          <li><b>Yeux : </b>{{ female.eyes }}</li>
+          <li><b>N° LOOF : </b>{{ female.loof_number }}</li>
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- If not females -->
+  {% else %}
+  <p class="empty section-white">Aucune femelle disponible actuellement.</p>
+  {% endif %}
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

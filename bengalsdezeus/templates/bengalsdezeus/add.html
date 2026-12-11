@@ -1,0 +1,101 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Nouveau chat - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header-dashboard.html' %}
+
+<!-- Main -->
+<main role="main" class="dashboard">
+  <section class="hero">
+    <h1>Nouveau chat</h1>
+  </section>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flashes section-white">
+    {% for category, message in messages %}
+    <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <section class="dashboard-container section-white">
+    <div class="dashboard-section">
+      <form method="post" enctype="multipart/form-data" id="form-add" action="/add">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div>
+          <label for="is_kitten">Est-ce un chaton ?</label>
+          <input type="checkbox" name="is_kitten" id="isKitten" />
+        </div>
+
+        <div>
+          <label for="name">Nom</label>
+          <input type="text" required placeholder="Nom" name="name" autofocus />
+        </div>
+
+        <div>
+          <label for="birth_date">Date de naissance</label>
+          <input type="date" required placeholder="Date de naissance" name="birth_date" />
+        </div>
+
+        <div>
+          <label for="gender">Genre</label>
+          <select name="gender">
+            <option value="" disabled selected>Sélectionner le genre</option>
+            <option value="female">Femelle</option>
+            <option value="male">Mâle</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="dress">Robe</label>
+          <input type="text" required placeholder="Robe" name="dress" />
+        </div>
+
+        <div>
+          <label for="eyes">Yeux</label>
+          <input type="text" required placeholder="Yeux" name="eyes" />
+        </div>
+
+        <div id="divCat">
+          <label for="loof_number">N° LOOF</label>
+          <input type="text" placeholder="N° LOOF" name="loof_number" />
+        </div>
+
+        <div id="divKitten">
+
+          <div>
+            <label for="father">Père</label>
+            <input type="text" placeholder="Père" name="father" />
+          </div>
+
+          <div>
+            <label for="mother">Mère</label>
+            <input type="text" placeholder="Mère" name="mother" />
+          </div>
+        </div>
+
+        <div>
+          <label for="img_file">Photo</label>
+          <input type="file" required name="img_file" id="img_file" accept="image/png, image/jpeg, image/webp" />
+        </div>
+
+        <button type="submit" class="btn">Ajouter</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

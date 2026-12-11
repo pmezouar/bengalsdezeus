@@ -1,0 +1,54 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Le bengal - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="bengal-page">
+  <section class="hero">
+    <h1>Le bengal</h1>
+  </section>
+
+  <section id="bengal-infos" class="section-white">
+    <img src="{{ url_for('static', filename='bengalsdezeus/images/le-bengal.png') }}" id="bengal-image"
+      alt="Le bengal" />
+    <p>
+      Le chat Bengal est un véritable « tigre domestique » aussi appelé chat
+      léopard.
+      <br /><br />
+      Le Bengal est issu du croisement entre des chats domestiques et un petit
+      félin sauvage originaire d’Asie.
+      <br /><br />
+      Les trois couleurs standards du Bengals sont : le « Brown » (brun), le «
+      Silver » (argenté) et le « Snow » (neige) décliné en trois couleurs : Seal
+      Lynx, Seal Sepia and Seal Mink Point. Dans chaque catégorie de couleur,
+      ils existent seulement deux types de robe : le tacheté et le marbré.
+      <br /><br />
+      Voici les motifs que nous avons à la chatterie :
+    </p>
+    <img src="{{ url_for('static', filename='bengalsdezeus/images/motifs-bengals.png') }}" alt="Motifs" />
+    <p>Le choix de votre petit chaton n’appartient qu’à vous !</p>
+  </section>
+
+  <section id="bengal-info-plus" class="section-white">
+    <h2>Vous souhaitez en savoir plus sur le bengal ?</h2>
+    <p>Découvrez le descriptif officiel du LOOF.</p>
+    <a target="_blank" href="https://www.cerclefelindubengal.fr/wp-content/uploads/2025/08/Standard-Bengal-2023.pdf"
+      class="btn" aria-label="Descriptif LOOF Bengal">En savoir plus
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/icon-arrow.png') }}"
+        alt="Icône flèche vers la droite" />
+    </a>
+  </section>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

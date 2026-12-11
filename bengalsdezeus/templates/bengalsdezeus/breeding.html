@@ -1,0 +1,69 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Notre élevage - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="breeding-page">
+  <section class="hero">
+    <h1>Notre élevage</h1>
+  </section>
+
+  <section id="breeding-infos" class="section-white">
+    <p>
+      Situé dans le sud de la France, aux portes de la Camargue, dans le
+      département du Gard (30) entre Nîmes et Avignon, notre élevage de Bengal
+      est professionnel tout en restant familial.
+      <br />
+      Dans notre élevage de Bengal, nous avons actuellement deux couleurs :
+      Brown et Snow.
+    </p>
+    <img src="{{ url_for('static', filename='bengalsdezeus/images/couleurs-bengals.png') }}" alt="Couleurs" />
+    <p>Nos reproducteurs sont testés FIV, FeLV, PRA-b, PKdef, HCM</p>
+    <div id="breeding-images">
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/notre-elevage-1.png') }}" alt="Notre elevage 1" />
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/notre-elevage-2.png') }}" alt="Notre elevage 2" />
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/notre-elevage-3.png') }}" alt="Notre elevage 3" />
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/notre-elevage-4.png') }}" alt="Notre elevage 4" />
+    </div>
+  </section>
+
+  <section id="breeding-advantages" class="section-white">
+    <h2>Informations complémentaires</h2>
+    <div class="container">
+      <div class="item">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/person.svg') }}" alt="Icône personne" />
+        <h3>Mikaël RICHARD</h3>
+        <p>
+          Titulaire du certificat de capacité d'animaux d'espèces domestiques
+          (CCAD) délivré par le Ministère de l'Agriculture
+        </p>
+      </div>
+
+      <div class="item">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/affixe.png') }}" alt="Icône affixe" />
+        <h3>L'affixe « Des Bengals de Zeus »</h3>
+        <p>est enregistré au LOOF sous le n°34133</p>
+      </div>
+
+      <div class="item">
+        <img src="{{ url_for('static', filename='bengalsdezeus/images/house-check.svg') }}"
+          alt="Icône maison validée" />
+        <h3>L'élevage « Des Bengals de Zeus »</h3>
+        <p>est déclaré sous le N° SIRET : 452 266 372 00013</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

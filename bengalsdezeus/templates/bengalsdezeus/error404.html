@@ -1,0 +1,30 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Erreur 404 - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" id="error-page">
+  <section class="hero">
+    <h1>Erreur 404 - Page non trouvée</h1>
+  </section>
+
+  <section id="error-container" class="section-white">
+    <p>Nous sommes désolés, mais la page demandée est introuvable.</p>
+    <a href="/" class="btn">Retour à l'accueil
+      <img src="{{ url_for('static', filename='bengalsdezeus/images/icon-arrow.png') }}"
+        alt="Icône flèche vers la droite" /></a>
+  </section>
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

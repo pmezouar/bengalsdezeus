@@ -1,0 +1,77 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Liste des chatons - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header-dashboard.html' %}
+
+<!-- Main -->
+<main role="main" class="dashboard">
+    <section class="hero">
+        <h1>Liste des chatons</h1>
+    </section>
+
+    <section class="dashboard-container section-white">
+        {% if kittens %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Date de naissance</th>
+                    <th>Genre</th>
+                    <th>Robe</th>
+                    <th>Yeux</th>
+                    <th>Mère & Père</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for kitten in kittens %}
+                <tr>
+                    <td> <img src="{{ kitten.img_path }}" id="img-cat" alt="Photo de {{ kitten.name }}"></td>
+                    <td>{{ kitten.name }}</td>
+                    <td>{{ kitten.birth_date }}</td>
+                    <td>{% if kitten.gender.name == "female" %}
+                        Femelle
+                        {% elif kitten.gender.name == "male" %}
+                        Mâle
+                        {% else %}
+                        Inconnu
+                        {% endif %}</td>
+                    <td>{{ kitten.dress }}</td>
+                    <td>{{ kitten.eyes }}</td>
+                    <td>{{ kitten.mother }} & {{ kitten.father }}</td>
+                    <td>
+                        <a href="/edit/{{ kitten.id }}" class="btn">
+                            <img src="{{ url_for('static', filename='bengalsdezeus/images/pencil-square.svg') }}"
+                                alt="Icône modifier">
+                        </a>
+                        <button onclick="confirmDelete()" class="btn">
+                            <img src="{{ url_for('static', filename='bengalsdezeus/images/trash3.svg') }}"
+                                alt="Icône modifier">
+                        </button>
+                         <form action="/delete/{{ kitten.id }}" method="post" id="delete-form">
+                            <input value="{{ csrf_token() }}" type="hidden" name="csrf_token">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Aucun chat enregistré.</p>
+        {% endif %}
+    </section>
+
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

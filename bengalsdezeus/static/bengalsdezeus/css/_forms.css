@@ -1,0 +1,88 @@
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+
+  * {
+    width: 100%;
+    text-align: center;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 5px 10px;
+    background: none;
+    border: 1px solid var(--border);
+    resize: none;
+    outline-color: var(--primary);
+    border-radius: 0;
+  }
+
+  div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: start;
+
+    label {
+      text-align: justify;
+
+      @media screen and (max-width: 820px) {
+        text-align: center;
+      }
+
+      a {
+        color: var(--primary);
+      }
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+    }
+  }
+
+  #consentement {
+    margin-top: 20px;
+  }
+
+  button {
+    margin-top: 20px;
+    text-align: center !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+#form-add,
+#form-edit {
+  div {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    gap: 10px;
+
+    @media screen and (max-width: 820px) {
+      grid-template-columns: 1fr;
+
+      &:first-of-type {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+  }
+
+  #divKitten {
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #divCat {
+    display: grid;
+    gap: 10px;
+  }
+}

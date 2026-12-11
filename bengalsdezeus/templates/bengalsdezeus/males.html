@@ -1,0 +1,48 @@
+{% extends 'bengalsdezeus/layout.html' %}
+
+<!-- Title -->
+{% block title %}Nos mâles - {% endblock %}
+
+<!-- Body -->
+{% block body %}
+
+<!-- Header -->
+{% include 'bengalsdezeus/includes/header.html' %}
+
+<!-- Main -->
+<main role="main" class="cats">
+  <section class="hero">
+    <h1>Nos mâles</h1>
+  </section>
+
+  {% if males %}
+  <section class="cats-list">
+    <div class="container">
+      <!-- Load each male -->
+      {% for male in males %}
+      <div class="item section-white">
+        <img src="{{ male.img_path }}" alt="Photo {{ male.name }}" />
+        <h4>{{ male.name }}</h4>
+
+        <ul>
+          <li><b>Date de naissance : </b>{{ male.birth_date }}</li>
+          <li><b>Robe : </b>{{ male.dress }}</li>
+          <li><b>Yeux : </b>{{ male.eyes }}</li>
+          <li><b>N° LOOF : </b>{{ male.loof_number }}</li>
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- If not males -->
+  {% else %}
+  <p class="empty section-white">Aucun mâle disponible actuellement.</p>
+  {% endif %}
+</main>
+
+<!-- Footer -->
+{% include 'bengalsdezeus/includes/footer.html' %}
+
+<!-- End of body -->
+{% endblock %}

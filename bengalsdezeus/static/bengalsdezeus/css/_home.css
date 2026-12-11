@@ -1,0 +1,120 @@
+#home {
+  .hero {
+    margin-top: 50px;
+
+    img {
+      width: 100%;
+      filter: drop-shadow(0 0 0 black);
+    }
+  }
+
+  #breeding {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  #bengal {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px;
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      margin: 0 50px;
+
+      @media screen and (max-width: 820px) {
+        display: grid;
+        grid-template-columns: repeat(1fr);
+
+        img {
+          margin: 0 auto;
+        }
+      }
+
+      .img {
+        box-shadow: var(--img-shadow);
+        padding: 5px;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+      }
+    }
+  }
+
+  #cats {
+    h2 {
+      width: 100%;
+      text-align: center;
+      background: var(--bg-title);
+      color: var(--white);
+      border: 6px double var(--white);
+      padding: 5px 20px;
+      text-shadow: var(--text-shadow);
+      box-shadow: var(--box-shadow-title);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+
+      @media screen and (max-width: 820px) {
+        grid-template-columns: 1fr;
+        margin: 50px 0;
+      }
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+
+        @media screen and (max-width: 820px) {
+          margin: 0;
+        }
+
+        img {
+          width: 100%;
+        }
+
+        h3 {
+          color: var(--primary);
+          text-align: center;
+        }
+
+        &:hover {
+          transform: scale(1.02);
+
+          @media screen and (max-width: 820px) {
+            transform: scale(1);
+          }
+        }
+      }
+    }
+  }
+}
