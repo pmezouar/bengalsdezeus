@@ -8,5 +8,9 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
-SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'app.db')
+if os.environ.get("RENDER"):
+    SQLALCHEMY_DATABASE_URI = "sqlite:////var/data/app.db"
+else:
+    SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(basedir, 'app.db')}"
 
+SQLALCHEMY_TRACK_MODIFICATIONS = False
