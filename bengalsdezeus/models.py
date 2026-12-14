@@ -52,9 +52,8 @@ class Cat(db.Model):
 
 
 def init_db():
-    db.drop_all()
     db.create_all()
-
+    
     username = os.environ.get('USER_NAME')
     password_hash = os.environ.get('PASSWORD_HASH')
 

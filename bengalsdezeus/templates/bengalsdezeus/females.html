@@ -21,7 +21,8 @@
       <!-- Load each female -->
       {% for female in females %}
       <div class="item section-white">
-        <img src="{{ female.img_path }}" alt="Photo {{ female.name }}" />
+        <img src="{{ url_for('uploaded_image', filename=female.img_path.split('/')[-1]) }}"
+          alt="Photo {{ female.name }}" />
         <h4>{{ female.name }}</h4>
 
         <ul>

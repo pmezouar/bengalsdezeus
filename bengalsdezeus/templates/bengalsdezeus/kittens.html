@@ -21,7 +21,8 @@
       <!-- Load each kitten -->
       {% for kitten in kittens %}
       <div class="item section-white">
-        <img src="{{ kitten.img_path }}" alt="Photo {{ kitten.name }}" />
+        <img src="{{ url_for('uploaded_image', filename=kitten.img_path.split('/')[-1]) }}"
+          alt="Photo {{ kitten.name }}" />
         <h4>{{ kitten.name }}</h4>
 
         <ul>

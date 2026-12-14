@@ -2,7 +2,7 @@ import os
 
 from datetime import datetime
 from dotenv import load_dotenv
-from flask import abort, Flask, flash, redirect, render_template, request, url_for
+from flask import abort, flash, Flask, redirect, render_template, request, url_for, send_from_directory
 from flask_login import current_user, LoginManager, login_user, logout_user, login_required
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import CSRFError
@@ -23,6 +23,17 @@ app = Flask(__name__)
 app.config.from_object('config')
 
 
+# =============================================
+# Serve uploaded images from persistent storage
+# =============================================
+@app.route('/uploads/<path:filename>')
+def uploaded_image(filename):
+    return send_from_directory(
+        app.config['UPLOAD_FOLDER'],
+        filename
+    )
+    
+    
 # ==================
 # Flask-Login Config
 # ==================
@@ -185,7 +196,7 @@ def dashboardKittens():
 def add():
     if request.method == 'POST':
         is_kitten = request.form.get('is_kitten') == 'on'
-        name = request.form.get('name').capitalize()
+        name = request.form.get('name')
         birth_date = datetime.strptime(request.form.get('birth_date'),'%Y-%m-%d').strftime('%d/%m/%Y')
         gender = request.form.get('gender').lower()
         dress = request.form.get('dress').capitalize()

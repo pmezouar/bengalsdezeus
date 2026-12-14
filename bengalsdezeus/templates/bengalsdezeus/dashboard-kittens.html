@@ -33,7 +33,8 @@
             <tbody>
                 {% for kitten in kittens %}
                 <tr>
-                    <td> <img src="{{ kitten.img_path }}" id="img-cat" alt="Photo de {{ kitten.name }}"></td>
+                    <td> <img src="{{ url_for('uploaded_image', filename=kitten.img_path.split('/')[-1]) }}"
+                            id="img-cat" alt="Photo de {{ kitten.name }}"></td>
                     <td>{{ kitten.name }}</td>
                     <td>{{ kitten.birth_date }}</td>
                     <td>{% if kitten.gender.name == "female" %}
@@ -55,7 +56,7 @@
                             <img src="{{ url_for('static', filename='bengalsdezeus/images/trash3.svg') }}"
                                 alt="Icône modifier">
                         </button>
-                         <form action="/delete/{{ kitten.id }}" method="post" id="delete-form">
+                        <form action="/delete/{{ kitten.id }}" method="post" id="delete-form">
                             <input value="{{ csrf_token() }}" type="hidden" name="csrf_token">
                         </form>
                     </td>
