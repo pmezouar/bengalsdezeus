@@ -33,7 +33,7 @@
             <tbody>
                 {% for cat in cats %}
                 <tr>
-                    <td> <img src="{{ url_for('uploaded_image', filename=cat.img_path.split('/')[-1]) }}}" id="img-cat"
+                    <td> <img src="{{ url_for('uploaded_image', filename=cat.img_path.split('/')[-1]) }}" id="img-cat"
                             alt="Photo de {{ cat.name }}"></td>
                     <td>{{ cat.name }}</td>
                     <td>{{ cat.birth_date }}</td>
