@@ -282,7 +282,7 @@ def edit(cat_id):
 
         # Retrieve form data
         is_kitten = request.form.get('is_kitten') == 'on'
-        name = (request.form.get('name') or '').strip().capitalize()
+        name = (request.form.get('name') or '').strip()
         birth_date = datetime.strptime(request.form.get('birth_date'),'%Y-%m-%d').strftime('%d/%m/%Y')
         gender = (request.form.get('gender') or '').lower()
         dress = (request.form.get('dress') or '').strip().capitalize()
